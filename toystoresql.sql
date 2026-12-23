@@ -6,7 +6,7 @@ with cte_orders as (
         , sum(cogs_usd) as total_cogs
         , count(distinct order_id) as total_orders
         , count(distinct website_session_id) as total_website_sessions_w_orders
-    From orders
+    From toydb.orders
     group by 1
 ),
 cte_sessions as (
@@ -15,7 +15,7 @@ cte_sessions as (
         , count(distinct website_session_id) as total_website_sessions
         , count(distinct user_id) as total_users
         , count(distinct case when is_repeat_session = 0 then user_id end) as total_new_users
-    From website_sessions
+    From toydb.website_sessions
     group by 1
 )
 Select
